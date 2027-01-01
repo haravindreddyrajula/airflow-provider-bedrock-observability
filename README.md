@@ -1,5 +1,9 @@
 # airflow-provider-bedrock-observability
 
+[![Tests](https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability/actions/workflows/tests.yml/badge.svg)](https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability/actions/workflows/tests.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](#compatibility)
+[![Apache-2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 An Apache Airflow provider that records what Amazon Bedrock calls actually cost and how they
 really behave inside DAG tasks. It counts every HTTP request made by the AWS SDK, including
 retries the SDK performs internally, and keeps one row per task attempt with tokens, cache
@@ -38,6 +42,32 @@ After installing, `airflow providers list` should show **Bedrock Observability**
 - Recorded with botocore defaults for boto3 1.43.117 (up to 5 SDK attempts) and 1.45.11 (3 attempts).
 - The code has been validated against a local mock of the Bedrock API, not against live AWS.
   Treat cost figures as estimates and reconcile them with Cost Explorer before relying on them.
+
+## Try it in 60 seconds
+
+Run this from any environment where Airflow is installed. It makes one Bedrock call and
+prints the recorded cost, attempt count and status. Without a configured `bedrock_obs_db`
+connection, records go to the local SQLite file `bedrock_observability.db`.
+
+```python
+from bedrock_observability.hooks import BedrockObservabilityHook
+
+hook = BedrockObservabilityHook(region_name="us-east-1")
+_, metric = hook.invoke_model_with_observability(
+    model_id="anthropic.claude-3-5-haiku-20241022-v1:0",
+    body={
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 32,
+        "messages": [{"role": "user", "content": "Reply with one word."}],
+    },
+    dag_id="smoke", task_id="try",
+)
+print(metric.status, metric.http_attempts, metric.cost_usd)
+```
+
+For a persistent record outside a DAG you can store `metric` with
+`MetricsStore.from_airflow_connection("bedrock_obs_db").write(metric)` once the
+[configuration](#configuration) is in place.
 
 ## Configuration
 

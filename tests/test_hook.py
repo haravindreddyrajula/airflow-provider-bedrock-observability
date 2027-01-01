@@ -43,7 +43,13 @@ def claude_body(call):
 
 
 def invoke(monkeypatch, server, mode="standard", model=CLAUDE, call="x"):
+    # Dummy credentials and a region keep the test independent of any local AWS
+    # configuration or instance metadata; requests go only to the local mock.
     monkeypatch.setenv("AWS_ENDPOINT_URL_BEDROCK_RUNTIME", server.url)
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "testing")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "testing")
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
+    monkeypatch.setenv("AWS_EC2_METADATA_DISABLED", "true")
     monkeypatch.setenv("AWS_RETRY_MODE", mode)
     hook = BedrockObservabilityHook()
     try:
