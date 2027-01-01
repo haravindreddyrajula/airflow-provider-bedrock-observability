@@ -1,10 +1,11 @@
 """
 Storage layer for observability records.
 
-By default this writes to the same Postgres instance Airflow already uses
-for its metadata DB (via the `AIRFLOW_CONN_BEDROCK_OBS_DB` connection, or
-falls back to the `airflow_db` connection), so there is zero extra
-infrastructure to stand up -- you just add one table.
+Metrics are stored through the Airflow connection named `bedrock_obs_db`
+(for example `AIRFLOW_CONN_BEDROCK_OBS_DB`). Point it at the database
+Airflow already uses, and the provider creates one extra table there. If
+the connection cannot be resolved, writes fall back to the local SQLite
+file `bedrock_observability.db` so local development and tests keep working.
 """
 from __future__ import annotations
 import datetime as dt

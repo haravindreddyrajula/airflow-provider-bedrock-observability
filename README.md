@@ -45,11 +45,13 @@ After installing, `airflow providers list` should show **Bedrock Observability**
 
 ## Try it in 60 seconds
 
-Run this from any environment where Airflow is installed. It makes one Bedrock call and
-prints the recorded cost, attempt count and status. Without a configured `bedrock_obs_db`
-connection, records go to the local SQLite file `bedrock_observability.db`.
+Run this from any environment where Airflow is installed. It makes one Bedrock call, writes
+one row to the metrics table and prints the recorded status, attempt count and cost. Without a
+configured `bedrock_obs_db` connection, the row goes to the local SQLite file
+`bedrock_observability.db`.
 
 ```python
+from bedrock_observability.db import MetricsStore
 from bedrock_observability.hooks import BedrockObservabilityHook
 
 hook = BedrockObservabilityHook(region_name="us-east-1")
@@ -62,12 +64,11 @@ _, metric = hook.invoke_model_with_observability(
     },
     dag_id="smoke", task_id="try",
 )
+MetricsStore.from_airflow_connection("bedrock_obs_db").write(metric)
 print(metric.status, metric.http_attempts, metric.cost_usd)
 ```
 
-For a persistent record outside a DAG you can store `metric` with
-`MetricsStore.from_airflow_connection("bedrock_obs_db").write(metric)` once the
-[configuration](#configuration) is in place.
+The operator and decorator call the same hook and store the row for you.
 
 ## Configuration
 
