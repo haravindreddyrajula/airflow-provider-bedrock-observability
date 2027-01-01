@@ -37,9 +37,10 @@ After installing, `airflow providers list` should show **Bedrock Observability**
 ## Compatibility
 
 - Python 3.11 or newer.
-- Apache Airflow 3.x. Developed and tested with Airflow 3.4.1, `apache-airflow-providers-amazon`
-  9.42.0 and Python 3.12.
+- Apache Airflow 2.11 or newer, including Airflow 3.x. Tested with Airflow 2.11.2 and 3.4.1,
+  `apache-airflow-providers-amazon` 9.42.0 and 9.43.0, and boto3 1.43.117 and 1.45.11.
 - Recorded with botocore defaults for boto3 1.43.117 (up to 5 SDK attempts) and 1.45.11 (3 attempts).
+- Python 3.13 requires Airflow 3, because Airflow 2.11 does not support Python 3.13.
 - The code has been validated against a local mock of the Bedrock API, not against live AWS.
   Treat cost figures as estimates and reconcile them with Cost Explorer before relying on them.
 

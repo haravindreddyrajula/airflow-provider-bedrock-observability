@@ -10,13 +10,26 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        include:
+          - python-version: "3.11"
+            airflow: "3"
+          - python-version: "3.12"
+            airflow: "3"
+          - python-version: "3.13"
+            airflow: "3"
+          - python-version: "3.11"
+            airflow: "2.11.2"
+    name: test (Python ${{ matrix.python-version }}, Airflow ${{ matrix.airflow }})
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Pin Airflow for the compatibility job
+        if: matrix.airflow != '3'
+        run: python -m pip install "apache-airflow==${{ matrix.airflow }}"
       - name: Install package and test tools
         run: |
           python -m pip install --upgrade pip
