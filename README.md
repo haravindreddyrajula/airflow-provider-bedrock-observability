@@ -9,6 +9,8 @@ really behave inside DAG tasks. It counts every HTTP request made by the AWS SDK
 retries the SDK performs internally, and keeps one row per task attempt with tokens, cache
 tokens, estimated cost, throttling, wall-clock latency and in-flight latency.
 
+![How the provider records a Bedrock call: the hook attaches to botocore events, one row per hook call is stored in bedrock_obs_db and read by the dashboard.](https://raw.githubusercontent.com/haravindreddyrajula/airflow-provider-bedrock-observability/main/docs/how-it-works.svg)
+
 ## Why
 
 A Bedrock call inside an Airflow task can be repeated at three layers: inside the botocore
@@ -180,7 +182,9 @@ pip install pytest
 pytest tests
 ```
 
-The tests start a local mock Bedrock endpoint and never contact AWS.
+The tests start a local mock Bedrock endpoint and never contact AWS. They cover the hook, operator,
+decorator and storage fallback on Airflow 2.11 and 3.x. Contributions are welcome; see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limitations
 

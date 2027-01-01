@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">How airflow-provider-bedrock-observability records a Bedrock call</title>
+  <desc id="desc">An Airflow task calls the operator or decorator, which calls the hook. The hook attaches to the botocore client events for before-send and response-received, so every HTTP request is counted, including SDK retries. One metric record per hook call is written to the bedrock_task_metrics_v2 table through the bedrock_obs_db connection and read by the Streamlit dashboard.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { rx: 10; ry: 10; stroke-width: 2; }
+      .title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #334155; }
+      .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #475569; }
+      .label { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f4c81; }
+      .line { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #0f766e; stroke-width: 2.5; fill: none; stroke-dasharray: 7 6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="470" fill="#ffffff"/>
+
+  <!-- Top row -->
+  <rect class="box" x="20" y="40" width="190" height="92" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text class="title" x="115" y="75" text-anchor="middle">Airflow task</text>
+  <text class="sub" x="115" y="100" text-anchor="middle">DAG run and task attempts</text>
+
+  <rect class="box" x="255" y="40" width="230" height="92" fill="#eef6ff" stroke="#60a5fa"/>
+  <text class="title" x="370" y="75" text-anchor="middle">Operator or decorator</text>
+  <text class="sub" x="370" y="100" text-anchor="middle">@observe_bedrock_call</text>
+
+  <rect class="box" x="530" y="40" width="230" height="92" fill="#ecfdf5" stroke="#34d399"/>
+  <text class="title" x="645" y="75" text-anchor="middle">BedrockObservabilityHook</text>
+  <text class="sub" x="645" y="100" text-anchor="middle">retry loop, usage and pricing</text>
+
+  <rect class="box" x="805" y="40" width="185" height="92" fill="#fff7ed" stroke="#fb923c"/>
+  <text class="title" x="897" y="75" text-anchor="middle">botocore client</text>
+  <text class="sub" x="897" y="100" text-anchor="middle">Amazon Bedrock Runtime</text>
+
+  <rect class="box" x="1030" y="40" width="150" height="92" fill="#f8fafc" stroke="#94a3b8"/>
+  <text class="title" x="1105" y="75" text-anchor="middle">Bedrock</text>
+  <text class="sub" x="1105" y="100" text-anchor="middle">InvokeModel</text>
+
+  <line class="line" x1="210" y1="86" x2="250" y2="86"/>
+  <line class="line" x1="485" y1="86" x2="525" y2="86"/>
+  <line class="line" x1="760" y1="86" x2="800" y2="86"/>
+  <line class="line" x1="990" y1="86" x2="1025" y2="86"/>
+
+  <!-- Event callout -->
+  <rect class="box" x="770" y="158" width="420" height="62" fill="#fff7ed" stroke="#fdba74" stroke-dasharray="5 4"/>
+  <text class="label" x="980" y="183" text-anchor="middle">before-send and response-received events</text>
+  <text class="small" x="980" y="204" text-anchor="middle">every HTTP request is counted, including SDK-internal retries</text>
+  <line x1="897" y1="132" x2="897" y2="154" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Metric card -->
+  <rect class="box" x="365" y="158" width="365" height="62" fill="#ecfdf5" stroke="#34d399"/>
+  <text class="label" x="547" y="183" text-anchor="middle">One metric row per hook call</text>
+  <text class="small" x="547" y="204" text-anchor="middle">tokens · cache tokens · cost · attempts · throttling · latency</text>
+  <line class="dash" x1="645" y1="132" x2="645" y2="152"/>
+
+  <!-- Storage and dashboard -->
+  <rect class="box" x="525" y="274" width="300" height="78" fill="#f1f5f9" stroke="#64748b"/>
+  <text class="title" x="675" y="307" text-anchor="middle">bedrock_obs_db connection</text>
+  <text class="small" x="675" y="330" text-anchor="middle">table bedrock_task_metrics_v2 (your Postgres or SQLite)</text>
+  <line class="line" x1="547" y1="220" x2="620" y2="268"/>
+
+  <rect class="box" x="885" y="274" width="280" height="78" fill="#eef6ff" stroke="#60a5fa"/>
+  <text class="title" x="1025" y="307" text-anchor="middle">Streamlit dashboard</text>
+  <text class="small" x="1025" y="330" text-anchor="middle">spend · throttle rate · latency · expensive runs</text>
+  <line class="line" x1="825" y1="313" x2="880" y2="313"/>
+
+  <!-- Footer notes -->
+  <text class="small" x="600" y="404" text-anchor="middle">Plain Python and Airflow Connections; no extra service, SDK wrapper or egress agent is required.</text>
+  <text class="small" x="600" y="432" text-anchor="middle">Compatible with Airflow 2.11+ and 3.x · Apache-2.0 · works with synchronous InvokeModel calls</text>
+</svg>

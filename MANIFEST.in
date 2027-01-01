@@ -3,3 +3,4 @@ include NOTICE
 include CHANGELOG.md
 include example_dag.py
 recursive-include tests *.py
+recursive-include docs *.svg
