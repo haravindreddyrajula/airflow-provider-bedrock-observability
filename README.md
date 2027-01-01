@@ -1,6 +1,8 @@
 # airflow-provider-bedrock-observability
 
 [![Tests](https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability/actions/workflows/tests.yml/badge.svg)](https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability/actions/workflows/tests.yml)
+[![PyPI version](https://img.shields.io/pypi/v/airflow-provider-bedrock-observability.svg)](https://pypi.org/project/airflow-provider-bedrock-observability/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/airflow-provider-bedrock-observability.svg)](https://pypi.org/project/airflow-provider-bedrock-observability/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](#compatibility)
 [![Apache-2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
