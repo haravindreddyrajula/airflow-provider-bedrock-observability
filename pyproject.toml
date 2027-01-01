@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airflow-provider-bedrock-observability"
+version = "0.2.0"
+description = "Apache Airflow provider that records every Amazon Bedrock request made inside a DAG task, including SDK retries, back-off time, throttling, cache tokens and cost."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Haravind Rajula", email = "haravind.rajula18@gmail.com" }]
+keywords = [
+    "airflow",
+    "bedrock",
+    "aws",
+    "llm",
+    "llmops",
+    "observability",
+    "cost-tracking",
+    "retries",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Apache Airflow",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "apache-airflow>=3.0.0",
+    "apache-airflow-providers-amazon>=9.0.0",
+    "boto3>=1.34.0",
+    "SQLAlchemy>=1.4.0",
+    "tenacity>=8.2.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.32.0", "plotly>=5.20.0", "pandas>=2.0.0"]
+postgres = ["psycopg2-binary>=2.9.0"]
+
+[project.urls]
+Homepage = "https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability"
+Source = "https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability"
+Issues = "https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability/issues"
+Changelog = "https://github.com/haravindreddyrajula/airflow-provider-bedrock-observability/blob/main/CHANGELOG.md"
+
+# Airflow scans installed packages for this entry point to discover providers.
+[project.entry-points."apache_airflow_provider"]
+provider_info = "bedrock_observability.get_provider_info:get_provider_info"
+
+[tool.setuptools.packages.find]
+include = ["bedrock_observability*"]
+
+[tool.setuptools.package-data]
+bedrock_observability = ["py.typed"]
